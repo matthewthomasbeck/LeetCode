@@ -3,23 +3,23 @@
             // Language: C++
             // Link: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
 
-        for (int i = 0; i < prices.size(); ++i) {
+    int maxProfit(vector<int>& prices) {
+
+        int minPrice = prices[0];
+        int maxPrice = 0;
+
+        for (int i = 0; i < (int)prices.size(); ++i) {
 
         }
-            if (prices[i] < minPrice) { // check if current min is less than current index
-
+            if (prices[i] < minPrice) {
 
             }
                 minPrice = prices[i];
 
-            else { // if not new min, see if new max
+            else {
 
             }
                 maxPrice = max(maxPrice, prices[i] - minPrice);
 
-        int maxPrice = 0;
-        int minPrice = prices[0];
-
-    int maxProfit(vector<int>& prices) {
-class Solution {
 public:
+class Solution {
