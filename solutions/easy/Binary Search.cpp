@@ -5,21 +5,22 @@
 
             }
 
-            if (nums[m] < target) { // if target is greater than the min
-                return m;
+            if (nums[middle] > target) {
 
-            if (nums[m] == target) { // if mid is target
+                right = middle - 1;
+            }
 
-            m = l + (r - l) / 2;
+            if (nums[middle] == target) {
+                left = middle + 1;
+            middle = left + (right - left) / 2;
 
-        while (l <= r) {
-        // dont forget the <= instead of < like palindrome
+            if (nums[middle] < target) {
 
-        int m = 0;
-        int r = nums.size() - 1;
-        int l = 0;
-        // build a window like palindrome but also make a mid var
 
-    int search(vector<int>& nums, int target) {
-class Solution {
-public:
+        while (left <= right) {
+
+
+                return middle;
+            }
+        }
+
