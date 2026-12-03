@@ -4,23 +4,23 @@
             // Link: https://leetcode.com/problems/valid-parentheses/
 
 
-            if (match.count(c)) {
-
-            }
+                    return false;
                 if (open.empty() || open.top() != match[c]) {
 
-            else {
+            if (match.count(c)) {
 
-                    return false;
                 }
 
                 open.pop();
+            }
+
+            else {
 
                 open.push(c);
             }
         }
-
-        return open.empty();
         for (char c : s) {
 
-        stack<char> open;
+        return open.empty();
+    }
+};
