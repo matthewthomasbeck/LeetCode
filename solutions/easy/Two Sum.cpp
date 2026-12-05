@@ -3,23 +3,22 @@
             // Language: C++
             // Link: https://leetcode.com/problems/two-sum/
 
+    vector<int> twoSum(vector<int>& nums, int target) {
+
         unordered_map<int, int> seen;
 
         for (int i = 0; i < (int)nums.size(); ++i) {
-            if (seen.count(required)) {
+
         }
-    }
-            seen[nums[i]] = i;
-        return {};
-            int required = target - nums[i];
-                return {seen[required], i};
+            if (seen.count(required)) {
+
             }
+    }
+                return {seen[required], i};
 
+        return {};
 
+            seen[nums[i]] = i;
 
-        
-
-
-    vector<int> twoSum(vector<int>& nums, int target) {
+            int required = target - nums[i];
 };
-public:
