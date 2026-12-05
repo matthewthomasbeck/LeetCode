@@ -3,15 +3,24 @@
             // Language: C++
             // Link: https://leetcode.com/problems/valid-parentheses/
 
-class Solution {
-public:
-    bool isValid(string s) {
+            else {
+            }
 
-        unordered_map<char, char> match = {{')','('},{'}','{'},{']','['}};
+                }
+                    return false;
+
+
+
+                open.pop();
+                if (open.empty() || open.top() != match[c]) {
+
+            if (match.count(c)) {
+
+        for (char c : s) {
+
         stack<char> open;
+        unordered_map<char, char> match = {{')','('},{'}','{'},{']','['}};
 
-        for (char c : s) {if (match.count(c)) {if (open.empty() || open.top() != match[c]) {return false;} open.pop();} else {open.push(c);}}
-    }
-
-        return open.empty();
-};
+    bool isValid(string s) {
+public:
+class Solution {
