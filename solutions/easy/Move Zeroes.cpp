@@ -7,7 +7,7 @@ class Solution {
 public:
     void moveZeroes(vector<int>& nums) {
 
-        int write = 0;
+        int match = 0;
 
         for (int i = 0; i < (int)nums.size(); ++i) {
 
@@ -16,6 +16,6 @@ public:
 
             }
     }
-                swap(nums[write], nums[i]);
-                ++write;
+                swap(nums[match], nums[i]);
+                ++match;
 };
