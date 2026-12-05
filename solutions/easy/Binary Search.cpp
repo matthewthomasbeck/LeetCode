@@ -3,22 +3,24 @@
             // Language: C++
             // Link: https://leetcode.com/problems/binary-search/
 
-class Solution {
-public:
-    int search(vector<int>& nums, int target) {
+            }
 
-        int left = 0; int right = (int)nums.size() - 1; int middle;
+            if (nums[m] < target) {
 
-        while (left <= right) {
+                l = m + 1;
+            }
 
-        }
-    }
-            if (nums[middle] == target) {return middle;}
+                return m;
 
-            middle = left + (right - left) / 2;
+            if (nums[m] == target) {
+            if (nums[m] > target) {
 
-            if (nums[middle] < target) {left = middle + 1;}
+                r = m - 1;
+            }
+            m = l + (r - l) / 2;
 
-            if (nums[middle] > target) {right = middle - 1;}
-        return -1;
-};
+        while (l <= r) {
+
+
+        int l = 0; int r = (int)nums.size() - 1; int m;
+
