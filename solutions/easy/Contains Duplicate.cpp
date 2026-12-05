@@ -7,18 +7,18 @@ class Solution {
 public:
     bool containsDuplicate(vector<int>& nums) {
 
+        unordered_map<int, int> seen;
+
         for (int i = 0; i < (int)nums.size(); ++i) {
 
-            if (seen.count(nums[i])) {
         }
-
-        return false;
+            if (seen.count(nums[i])) {
 
             }
     }
                 return true;
 
-            seen[nums[i]] = i;
+        return false;
 
-        unordered_map<int, int> seen;
+            seen[nums[i]] = i;
 };
