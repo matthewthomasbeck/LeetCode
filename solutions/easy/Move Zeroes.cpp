@@ -16,6 +16,6 @@ public:
 
             }
     }
-                swap(nums[match], nums[i]);
                 ++match;
+                swap(nums[match], nums[i]);
 };
