@@ -3,23 +3,24 @@
             // Language: C++
             // Link: https://leetcode.com/problems/longest-common-prefix/
 
-            return "";
         }
 
-        for (int i=0;i<(int)strs[0].size();++i) {
+        for (int i = 0; i < (int)strs[0].size(); ++i) {
 
-            for (int j=1;j<strs.size();++j) {
+            for (int j = 1; j < strs.size(); ++j) {
 
             }
-                if (i==strs[j].size() || strs[j][i] != c) {
-
-            char c = strs[0][i];
+                if (i == (int)strs[j].size() || strs[j][i] != c) {
 
                 }
                     return strs[0].substr(0, i);
+
+            char c = strs[0][i];
+        }
+            return "";
+
         if (strs.empty()) {
 
-class Solution {
-public:
     string longestCommonPrefix(vector<string>& strs) {
-
+public:
+class Solution {
