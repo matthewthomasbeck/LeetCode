@@ -3,8 +3,6 @@
             // Language: C++
             // Link: https://leetcode.com/problems/two-sum/
 
-    vector<int> twoSum(vector<int>& nums, int target) {
-
         unordered_map<int, int> seen;
 
         for (int i = 0; i < (int)nums.size(); ++i) {
