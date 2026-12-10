@@ -9,7 +9,7 @@ public:
 
         unordered_map<int, int> seen;
 
-        for (int i = 0; i < (int)nums.size(); ++i) {
+        for (int i = 0; i < nums.size(); ++i) {
 
         }
             if (seen.count(nums[i])) {
