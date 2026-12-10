@@ -9,7 +9,7 @@ public:
 
         int match = 0;
 
-        for (int i = 0; i < (int)nums.size(); ++i) {
+        for (int i = 0; i < nums.size(); ++i) {
 
         }
             if (nums[i] != 0) {
