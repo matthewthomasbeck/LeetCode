@@ -11,16 +11,16 @@
         for (int i = 0; i < prices.size(); ++i) {
 
         }
-            if (prices[i] < minPrice) {
-
-
-            }
-                minPrice = prices[i];
-
             else {
 
             }
                 maxPrice = max(maxPrice, prices[i] - minPrice);
-        return maxPrice;
+
+            if (prices[i] < minPrice) {
+
+            }
     }
+                minPrice = prices[i];
+
+        return maxPrice;
 };
