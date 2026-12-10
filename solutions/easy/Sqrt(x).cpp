@@ -5,17 +5,22 @@
 
             }
 
-            if (sq < x) {
+        while (l <= r) {
 
-                l = m + 1;
-            }
+            int m = l + (r - l) / 2;
+            long long sq = static_cast<long long>(m) * m;
 
-            if (sq > x) {
+            if (sq == x) {
 
-                r = m - 1;
-            }
+                return m;
+            return x;
         }
 
-        return r;
-    }
-};
+        int l = 1;
+        int r = x / 2;
+
+        if (x < 2) {
+
+    
+    int mySqrt(int x) {
+public:
