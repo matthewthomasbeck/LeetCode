@@ -3,9 +3,10 @@
             // Language: C++
             // Link: https://leetcode.com/problems/linked-list-cycle/
 
-        ListNode *fast = head;
+public:
     bool hasCycle(ListNode *head) {
 
+        ListNode *slow = head;
 
         while (fast != nullptr && fast->next != nullptr) {
 
@@ -15,10 +16,11 @@
                 return true;
         }
 
-        return false;
-        ListNode *slow = head;
 
             slow = slow->next;
             fast = fast->next->next;
-    }
-};
+class Solution {
+ */
+ * };
+ *     ListNode(int x) : val(x), next(NULL) {}
+        ListNode *fast = head;
