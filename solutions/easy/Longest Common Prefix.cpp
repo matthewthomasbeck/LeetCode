@@ -14,13 +14,13 @@
 
                 }
                     return strs[0].substr(0, i);
+
+        }
+            return "";
+
         }
 
         return strs[0];
     }
 };
-
-        }
-            return "";
-
         if (strs.empty()) {
