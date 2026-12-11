@@ -3,19 +3,24 @@
             // Language: C++
             // Link: https://leetcode.com/problems/valid-palindrome/
 
-
+                --r;
                 continue;
             }
 
             if (tolower(s[l]) != tolower(s[r])) {
 
                 return false;
+
+            if (l < r && !isalnum(s[r])) {
+
             }
+                continue;
+                ++l;
 
-            ++l;
-            --r;
-        }
+            if (l < r && !isalnum(s[l])) {
 
-        return true;
-    }
-};
+        while (l < r) {
+
+        int r = s.size() - 1;
+        int l = 0;
+        
