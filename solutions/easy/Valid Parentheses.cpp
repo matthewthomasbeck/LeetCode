@@ -11,14 +11,15 @@
                     return false;
 
                 open.pop();
+
                 if (open.empty() || open.top() != match[c]) {
 
             if (match.count(c)) {
 
 
         for (char c : s) {
-        unordered_map<char, char> match = {{')', '('}, {'}', '{'}, {']' ,'['}};
-        stack<char> open;
+        stack <char> open;
+        unordered_map<char, char> match = {{')','('},{'}','{'},{']','['}};
 
     bool isValid(string s) {
 public:
