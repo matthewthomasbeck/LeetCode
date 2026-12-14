@@ -1,0 +1,23 @@
+// Title: User Activity for the Past 30 Days I
+            // Difficulty: Easy
+            // Language: MySQL
+            // Link: https://leetcode.com/problems/user-activity-for-the-past-30-days-i/
+
+# Write your MySQL query statement below
+
+-- build one output row per active day, with that dat's user account
+SELECT
+
+    -- rename activity_date to required column day
+    activity_date AS day,
+
+    COUNT(DISTINCT user_id) AS active_users
+
+    -- select active users by their activity for that day
+-- read every row from activity table
+FROM Activity
+-- keep dates selected range, 30 days total
+
+WHERE activity_date BETWEEN DATE_SUB('2019-07-27', INTERVAL 29 DAY) AND '2019-07-27'
+
+GROUP BY activity_date;
