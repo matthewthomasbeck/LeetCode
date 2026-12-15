@@ -1,26 +1,28 @@
 class Solution {
 public:
     bool isPalindrome(int x) {
-        // Reject negatives (the minus sign breaks the palindrome) and any
-        // non-zero number ending in 0 (its reverse would start with 0).
+        
+        // if x is negative or x is some increment of 10 that isn't 0
         if (x < 0 || (x % 10 == 0 && x != 0)) {
+
+            // fails palindrome test
             return false;
         }
 
-        // Holds the digits we peel off the right side of x, in reverse order.
+        // set reverse variable
         int reversed = 0;
 
-        // Keep going while the left half (x) is still larger than the right half.
-        // Once reversed catches up, we have split the number in half.
+        // loop as long as x is greater than reverse var
         while (x > reversed) {
-            // Shift reversed one digit left, then append the last digit of x.
+
+            // increemnt reversed by 10 and add leftover from x
             reversed = reversed * 10 + x % 10;
-            // Drop that last digit from x so the next pass sees the next digit.
+
+            // decrement 10
             x /= 10;
         }
 
-        // Even length: both halves match exactly (1221 -> 12 and 12).
-        // Odd length: the middle digit sits in reversed, so drop it (121 -> 1 and 12).
+        // return true if x and reversed are the same or if x is some 10 increment of reverse var
         return x == reversed || x == reversed / 10;
     }
 };
