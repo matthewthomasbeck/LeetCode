@@ -18,8 +18,8 @@ public:
     }
                 return true;
 
+            seen[nums[i]] = i;
+
         return false;
 
             auto it = seen.find(nums[i]);
-
-            seen[nums[i]] = i;
