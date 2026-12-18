@@ -5,22 +5,17 @@
 
         while (i >= 0 && s[i] == ' ') {
 
-        }
-            --i;
+        while (i >= 0 && s[i] != ' ') {
 
         int len = 0;
 
-        while (i >= 0 && s[i] != ' ') {
-
         }
-            ++len;
-
-        return len;
             --i;
 
-        int i = s.size() - 1;
-    int lengthOfLastWord(string s) {
-        
-public:
-class Solution {
+            --i;
+            ++len;
+        }
+
+        return len;
     }
+};
