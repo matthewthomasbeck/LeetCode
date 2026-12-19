@@ -13,14 +13,9 @@
 
         for (const vector<int> edge : edges) {
 
+            unite(edge[0], edge[1]);
+        }
 
-            } else if (rank[rootA] < rank[rootB]) {
-
-                rank[rootA] += 1;
-                parent[rootB] = rootA;
-
-            if (rank[rootA] == rank[rootB]) {
-
-            }
-                return;
-
+        return find(source) == find(destination);
+    }
+};
