@@ -4,22 +4,23 @@
             // Link: https://leetcode.com/problems/binary-search/
 
 
+            if (nums[m] == target) {
+
             }
                 return m;
 
-            if (nums[m] < target) {
+            else if (nums[m] < target) {
 
+            }
                 l = m + 1;
-            }
-
-            if (nums[m] == target) {
-
             m = l + (r - l) / 2;
-            if (nums[m] > target) {
 
-                r = m - 1;
-            }
-        }
-    }
 
-        return -1;
+        while (l <= r) {
+        int m;
+        int r = nums.size() - 1;
+        int l = 0;
+public:
+    int search(vector<int>& nums, int target) {
+        
+class Solution {
