@@ -3,23 +3,23 @@
             // Language: C++
             // Link: https://leetcode.com/problems/richest-customer-wealth/
 
+class Solution {
 public:
     int maximumWealth(vector<vector<int>>& accounts) {
-        int maxWealth = 0;
-class Solution {
+        
 
         for (int i = 0; i < accounts.size(); ++i) {
 
         }
-            int currentWealth = 0;
-
-
             for (int j = 0; j < accounts[i].size(); ++j) {
 
             }
     }
-                currentWealth += accounts[i][j];
-
-            maxWealth = max(maxWealth, currentWealth);
+                curr += accounts[i][j];
 
         return maxWealth;
+        int maxWealth = 0;
+
+            maxWealth = max(maxWealth, curr);
+
+            int curr = 0;
