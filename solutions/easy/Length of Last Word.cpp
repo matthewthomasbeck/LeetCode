@@ -3,19 +3,24 @@
             // Language: C++
             // Link: https://leetcode.com/problems/length-of-last-word/
 
+        
+        int i = s.size() - 1;
+
         while (i >= 0 && s[i] == ' ') {
 
-        while (i >= 0 && s[i] != ' ') {
+        }
+            --i;
 
         int len = 0;
 
-        }
-            --i;
+        while (i >= 0 && s[i] != ' ') {
 
-            --i;
-            ++len;
         }
+            ++len;
 
         return len;
+            --i;
+    int lengthOfLastWord(string s) {
+public:
+class Solution {
     }
-};
