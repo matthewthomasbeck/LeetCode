@@ -25,7 +25,7 @@ public:
             // example: where coins[0] = [8, 10, 1], below would do:
             // lenSeg = 10 - 8 + 1 for a total length of the segment being
             // 3, counting pos 8 pos 9 pos 10 so length indeed 3
-            long long lenSeg = long long coins[i][1] - coins[i][0] + 1;
+            long long lenSeg = (long long)coins[i][1] - coins[i][0] + 1;
 
             // find total coins in segment via len * coins per pos
             // example: where coins[0] = [8, 10, 1] and lenSeg = 3,
@@ -99,14 +99,96 @@ public:
             // calculate the current sum of coins between the beginning and end points
             currentSum += (to - from + 1) * (long long)coins[left][2];
 
-            // TODO
+            // we have already counted the coins from the leftmost segment, which
+            // may only be partly inside the window. now check whether the window
+            // covers any more segments after that one.
+            // if left == right, the window only touches one segment and we are
+            // done counting
             if (left + 1 <= right)
 
-                // TODO
+                // every segment from left + 1 through right sits completely inside
+                // the window, because the window ends exactly where segment right
+                // ends. so we can grab all of their coins at once with the prefix
+                // array.
+                // pref[right + 1] holds the total coins up through segment right,
+                // and pref[left + 1] holds the total coins up through segment left.
+                // subtracting them leaves only the coins in segments left + 1
+                // through right.
+                //
+                // example: sorted coins = [[1,3,2],[5,6,4],[8,10,1]], k = 4,
+                // pref = [0, 6, 14, 17]. when right = 1, the window covers
+                // positions 3 through 6 and left = 0.
+                // segment 0 gives us 2 coins (just position 3), then
+                // pref[2] - pref[1] = 14 - 6 = 8 more coins from segment 1,
+                // for a total of 10
                 currentSum += pref[right + 1] - pref[left + 1];
 
             // if the currentSum is greater than the previous answer, let answer be
             // the currentSum
+            answer = max(answer, currentSum);
+        }
+
+        /* STEP 2 construct a rolling window starting right */
+
+        // step 1 only tried windows that END where a segment ends. the best
+        // window can also START where a segment starts and end partway through
+        // a later segment, so we need to check those windows too.
+        //
+        // example: coins = [[1,2,10],[4,10,1]], k = 4
+        // step 1 tries windows ending at 2 (20 coins) and at 10 (4 coins).
+        // the best window covers positions 1 through 4 and holds 21 coins,
+        // which only this step will find
+
+        // this is the index of the rightmost segment that our window touches
+        int right = 0;
+
+        // reuse left, this time to pick which segment our window starts on
+        for (left = 0; left < lenCoins; ++left) {
+
+            // pin the start of the window to the first position of this segment
+            // example: if coins[0] = [1, 2, 10] then windowStart = 1
+            long long windowStart = coins[left][0];
+
+            // with k = 4, windowEnd = 1 + 4 - 1 = 4, so the window covers
+            // positions 1, 2, 3, and 4
+            long long windowEnd = windowStart + k - 1;
+
+            // keep pulling the next segment into the window as long as that
+            // segment starts on or before windowEnd. when the loop stops, right
+            // is the last segment the window reaches
+            while (right + 1 < lenCoins && coins[right + 1][0] <= windowEnd)
+
+                // move right forward to include that next segment
+                ++right;
+
+            // preinitialize the current sum of the coins in the window as 0
+            long long currentSum = 0;
+
+            // this time the rightmost segment is the one that may be cut off.
+            // we always start counting it from its first position
+            long long from = coins[right][0];
+
+            // stop counting at whichever comes first: the end of the window or
+            // the end of the segment
+            long long to = min(windowEnd, (long long)coins[right][1]);
+
+            // add the coins from the part of the rightmost segment that is
+            // inside the window. in our example this is just position 4,
+            // worth 1 coin
+            currentSum += (to - from + 1) * (long long)coins[right][2];
+
+            // check whether the window covers any segments before the rightmost one
+            if (left <= right - 1)
+
+                // every segment from left through right - 1 sits completely
+                // inside the window, so add them all at once.
+                // pref[right] holds the total coins up through segment right - 1,
+                // and pref[left] holds the total coins before segment left.
+                // in our example pref = [0, 20, 27], left = 0 and right = 1,
+                // so pref[1] - pref[0] = 20, for a total of 21
+                currentSum += pref[right] - pref[left];
+
+            // keep the largest number of coins we have seen in either step
             answer = max(answer, currentSum);
         }
 
