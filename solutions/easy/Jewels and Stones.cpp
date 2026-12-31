@@ -3,24 +3,26 @@
             // Language: C++
             // Link: https://leetcode.com/problems/jewels-and-stones/
 
+class Solution {
+public:
+    int numJewelsInStones(string jewels, string stones) {
         
         std::unordered_set<char> jewelSet;
-        int count = 0;
 
         for (char jewel : jewels) {
-
         }
-            jewelSet.insert(jewel);
+
+
+        return count;
+        int count = 0;
 
         for (char stone : stones) {
 
         }
             if (jewelSet.count(stone)) {
-
+            jewelSet.insert(jewel);
 
             }
-                ++count;
-        return count;
     }
+                ++count;
 };
-    int numJewelsInStones(string jewels, string stones) {
